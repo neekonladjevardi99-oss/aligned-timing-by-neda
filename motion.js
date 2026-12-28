@@ -3,15 +3,19 @@
   const root = document.documentElement;
   const device = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'alignedTiming.motion';
-  let control, choice, mode = 'auto';
+  let control, choice, mode;
 
   function savedMode() {
+    // Honor previous pauses and explicit preferences before using the playback default.
+    let saved;
     try {
-      if (sessionStorage.getItem(key) === 'play') return 'play';
       if (sessionStorage.getItem('pauseMotion') === 'yes') return 'reduce';
+      saved = sessionStorage.getItem(key);
     } catch {}
-    try { return localStorage.getItem(key) === 'reduce' ? 'reduce' : 'auto'; }
-    catch { return 'auto'; }
+    if (!saved) {
+      try { saved = localStorage.getItem(key); } catch {}
+    }
+    return saved === 'reduce' || saved === 'auto' ? saved : 'play';
   }
 
   function apply() {
@@ -28,17 +32,15 @@
 
   function setMode(next) {
     mode = next;
-    // A visitor can always pause. Opting into motion only lasts for this tab.
     try {
       sessionStorage.removeItem('pauseMotion');
-      if (mode === 'play') sessionStorage.setItem(key, 'play');
-      else sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key);
     } catch {}
     try {
-      if (mode === 'reduce') localStorage.setItem(key, 'reduce');
-      if (mode === 'auto') localStorage.removeItem(key);
+      if (mode === 'play') localStorage.removeItem(key);
+      else localStorage.setItem(key, mode);
     } catch {
-      try { if (mode === 'reduce') sessionStorage.setItem('pauseMotion', 'yes'); } catch {}
+      try { sessionStorage.setItem(key, mode); } catch {}
     }
     apply();
   }
@@ -66,7 +68,7 @@
     apply();
   });
   window.addEventListener('storage', event => {
-    if (event.key !== key || mode === 'play') return;
+    if (event.key !== key) return;
     mode = savedMode();
     apply();
   });
