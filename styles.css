@@ -42,6 +42,7 @@ body:has(chat-widget) .nav-wrap{padding-right:94px}
 .nav-wrap{max-width:1300px;margin:0 auto;padding:16px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .wordmark{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.38rem;line-height:1.12;white-space:nowrap;color:var(--gold)}
 .wordmark small{display:block;font:500 .66rem/1 var(--sans);letter-spacing:.35em;text-align:center;margin-top:5px}
+.brand-emblem{flex:none;width:48px;height:48px;border-radius:50%;box-shadow:0 0 16px #e6a64d30}
 .brand-star{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;font-size:1.5rem;color:var(--gold);background:radial-gradient(#ffbb6344,#972cff12);box-shadow:0 0 24px #e584ff2b;transition:transform .9s var(--ease)}
 .wordmark:hover .brand-star{transform:rotate(180deg)}
 nav{display:flex;align-items:center;gap:30px;font-size:.95rem}
@@ -274,6 +275,7 @@ body:has(chat-widget) .nav-wrap{padding-right:66px}
 .nav-wrap{min-height:68px;padding:12px 14px;gap:8px}
 
 .menu-toggle{padding:9px;width:44px;height:44px}
+.brand-emblem{width:42px;height:42px}
 .brand-star{width:34px;height:34px}
 .wordmark small{font-size:.6rem}
 nav{max-height:calc(100dvh - 68px);overflow:auto}
@@ -311,7 +313,7 @@ footer{flex-direction:column;align-items:flex-start;padding:26px 20px 96px;gap:1
 @media(max-width:380px){.section-intro h1{font-size:2.15rem}.featured .button{font-size:.95rem;padding-inline:12px}.featured .button:after{display:none}}
 @media(max-width:380px){
   .site-header .wordmark{font-size:1rem}
-  .site-header .brand-star{width:28px;height:28px;font-size:1.1rem}
+  .brand-emblem{width:36px;height:36px}
   .clock-stage{width:min(76vw,32svh)}
   .section-intro h1{font-size:clamp(1.875rem,9vw,2.1rem)}
   .section{padding-inline:16px}
@@ -320,6 +322,6 @@ footer{flex-direction:column;align-items:flex-start;padding:26px 20px 96px;gap:1
   .row{grid-template-columns:31px minmax(0,1fr) auto}
   .featured{padding:24px 15px}
 }
-@media(max-width:345px){.site-header .brand-star{display:none}}
+@media(max-width:345px){.site-header .wordmark{gap:6px;font-size:.94rem}}
 @media(forced-colors:active){.motion-toggle{border:1px solid ButtonText}.motion-toggle span:first-child{display:none}h1,.price,.site-header .wordmark>span:last-child{color:CanvasText}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
