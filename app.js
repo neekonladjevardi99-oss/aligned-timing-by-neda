@@ -50,7 +50,18 @@ if ('IntersectionObserver' in window && !document.documentElement.classList.cont
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('wait');seen.observe(el);}});
 }
 // The chat widget starts with its consent box ticked and shows a stock photo: untick the box and show the emblem.
-function emblem(root){root.querySelectorAll('img[src*="defaultAvatar"]').forEach(i=>{i.src=new URL('assets/emblem.webp',document.querySelector('link[rel=stylesheet]').href).href;});}
+// Chat messages keep their picture in nested shadow roots, so each one is watched too.
+const chatRoots=new WeakSet();
+function emblem(root){
+  root.querySelectorAll('img[src*="defaultAvatar"]').forEach(i=>{i.src=new URL('assets/emblem.webp',document.querySelector('link[rel=stylesheet]').href).href;});
+  root.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)watchChat(e.shadowRoot);});
+}
+function watchChat(root){
+  if(chatRoots.has(root))return;
+  chatRoots.add(root);
+  emblem(root);
+  new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+}
 // Keep the launcher accessible without a greeting floating over the booking buttons.
 function styleChat(root){
   const style=document.createElement('style');
@@ -74,4 +85,4 @@ function styleChat(root){
   document.addEventListener('motionchange', syncMotion);
   root.append(style, quiet);
 }
-let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;styleChat(root);emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
+let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;styleChat(root);watchChat(root);}else if(++tries>60)clearInterval(wait);},250);
