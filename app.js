@@ -3,12 +3,24 @@ const nav = document.querySelector('#nav');
 function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    closeMenu();
+    toggle.focus();
+  }
+});
+document.addEventListener('focusin', e => {
+  if (!nav.contains(e.target) && e.target !== toggle) closeMenu();
+});
+matchMedia('(max-width:820px)').addEventListener('change', closeMenu);
 document.querySelector('#year').textContent=new Date().getFullYear();
 const form=document.querySelector('#inquiry-form'),service=document.querySelector('#service');
 if(form)form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())window.open(service.value,'_blank','noopener,noreferrer');});
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');seen.unobserve(x.target);}}),{threshold:.15});
+try {
+  if (sessionStorage.getItem('pauseMotion') === 'yes') document.documentElement.classList.add('still');
+} catch {}
+if('IntersectionObserver' in window && !document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');seen.unobserve(x.target);}}),{threshold:0});
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('wait');seen.observe(el);}});
 }
 // The chat widget starts with its consent box ticked and shows a stock photo: untick the box and show the emblem.
@@ -16,7 +28,14 @@ function emblem(root){root.querySelectorAll('img[src*="defaultAvatar"]').forEach
 // Keep the launcher accessible without a greeting floating over the booking buttons.
 function styleChat(root){
   const style=document.createElement('style');
-  style.textContent='.lc_text-widget--prompt:has(.lc_text-widget_prompt--msg-bubble){display:none!important}';
+  style.textContent=`
+    .lc_text-widget--prompt:has(.lc_text-widget_prompt--msg-bubble){display:none!important}
+    @media(max-width:820px) {
+      .lc_text-widget--bubble[aria-label*="open" i] {
+        top:12px!important;right:12px!important;bottom:auto!important;
+        width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+      }
+    }`;
   root.append(style);
 }
 let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;styleChat(root);emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
