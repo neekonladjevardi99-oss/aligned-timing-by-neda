@@ -6,7 +6,7 @@
   let control, choice, mode;
 
   function savedMode() {
-    // Honor previous pauses and explicit preferences before using the playback default.
+    // Honor previous pauses and explicit preferences before following the device.
     let saved;
     try {
       if (sessionStorage.getItem('pauseMotion') === 'yes') return 'reduce';
@@ -15,7 +15,7 @@
     if (!saved) {
       try { saved = localStorage.getItem(key); } catch {}
     }
-    return saved === 'reduce' || saved === 'auto' ? saved : 'play';
+    return ['play', 'reduce', 'auto'].includes(saved) ? saved : 'auto';
   }
 
   function apply() {
@@ -37,8 +37,7 @@
       sessionStorage.removeItem(key);
     } catch {}
     try {
-      if (mode === 'play') localStorage.removeItem(key);
-      else localStorage.setItem(key, mode);
+      localStorage.setItem(key, mode);
     } catch {
       try { sessionStorage.setItem(key, mode); } catch {}
     }

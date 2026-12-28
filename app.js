@@ -16,8 +16,31 @@ const mobileMenu = window.matchMedia && window.matchMedia('(max-width:820px)');
 if (mobileMenu && mobileMenu.addEventListener) mobileMenu.addEventListener('change', closeMenu);
 else if (mobileMenu && mobileMenu.addListener) mobileMenu.addListener(closeMenu);
 document.querySelector('#year').textContent=new Date().getFullYear();
-const form=document.querySelector('#inquiry-form'),service=document.querySelector('#service');
-if(form)form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())window.open(service.value,'_blank','noopener,noreferrer');});
+document.querySelectorAll('a[data-session]').forEach(link => {
+  link.href = 'request.html?session=' + encodeURIComponent(link.dataset.session);
+});
+const form = document.querySelector('#inquiry-form');
+if (form) {
+  const service = form.querySelector('#service');
+  const sessionId = new URLSearchParams(location.search).get('session');
+  const options = Array.from(service.options);
+  const selected = options.find(option => option.dataset.session === sessionId);
+  if (selected) service.value = selected.value;
+
+  const details = form.querySelector('#session-details');
+  function showDetails() {
+    const option = service.selectedOptions[0];
+    details.value = option.dataset.details ? option.textContent + ' · ' + option.dataset.details : '';
+  }
+  service.addEventListener('change', showDetails);
+  window.addEventListener('pageshow', showDetails);
+  showDetails();
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    location.assign(service.value);
+  });
+}
 if ('IntersectionObserver' in window && !document.documentElement.classList.contains('still')) {
   const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');seen.unobserve(x.target);}}),{threshold:0});
   document.addEventListener('motionchange', () => {
