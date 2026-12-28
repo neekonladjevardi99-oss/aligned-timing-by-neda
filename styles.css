@@ -163,7 +163,7 @@ a.pillar .pillar-detail:after{vertical-align:middle;margin-left:8px}
 .row-time{font-size:.92rem}
 .row-go{justify-self:end;border-width:1px;border-style:solid;border-radius:99px;padding:7px 18px;font-weight:600;font-size:.95rem}
 .session-help{margin-top:24px}
-.session-help .text-link,.inquiry-alternative .text-link{margin-top:0}
+.session-help .text-link{margin-top:0}
 .red{color:#ff8a86}.amber{color:#ffbf5e}.green{color:#7fe08a}.violet{color:#c9a6ff}.blue{color:#7cd0ff}.indigo{color:#a79dff}
 
 /* About, questions, request */
@@ -193,9 +193,16 @@ details[open]::details-content{height:auto}
 .phase-rule{max-width:260px;height:1px;background:var(--metal);margin:28px 0 20px}
 .small-copy{font-size:1rem}
 .inquiry .small-copy+.small-copy{margin-top:12px}
-.inquiry-options{min-width:0}
-.inquiry-alternative{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.95rem}
-.inquiry-alternative .text-link{margin-top:6px}
+.booking-terms-title{font-size:1.3rem;margin-bottom:8px}
+.booking-terms{padding-inline-start:1.2em}
+.booking-terms li+li{margin-top:8px}
+.booking-terms a,.request-by-message a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.inquiry-options{min-width:0;display:grid;gap:22px}
+.request-by-message{max-width:800px;padding-top:0}
+.request-by-message h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:12px}
+.request-by-message p+p{margin-top:12px}
+.request-frame{display:block;width:100%;height:960px;margin-top:20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+@media(max-width:640px){.request-frame{height:1100px}}
 .inquiry-form{min-width:0;display:flex;flex-direction:column;gap:14px}
 .inquiry-form label{color:var(--white);font:400 1.3rem/1.3 var(--serif)}
 .inquiry-form select{appearance:none;width:100%;min-width:0;min-height:56px;color:var(--white);border:1.5px solid #ffc94d80;border-radius:12px;padding:12px 44px 12px 18px;background:#12051f url("data:image/svg+xml,%3Csvg width='14' height='8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ffc94d' stroke-width='2'/%3E%3C/svg%3E") right 18px center no-repeat}

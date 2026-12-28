@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/emblem.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/Prata-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script src="motion.js?v=3"></script>
-<link rel="stylesheet" href="styles.css?v=booking1">
+<link rel="stylesheet" href="styles.css?v=booking2">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="-50" y1="-50" x2="50" y2="50"><stop offset="0" stop-color="#fff1bd"/><stop offset=".45" stop-color="#ffc94d"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg>
@@ -39,11 +39,17 @@
 <section class="section inquiry first" id="inquiry" aria-labelledby="inquiry-heading">
   <div class="inquiry-copy">
     <h1 id="inquiry-heading">Request <em>a session.</em></h1>
-    <p>Choose a reading and request an available time. Your appointment is set once Neda confirms it.</p>
+    <p>Choose a time on the calendar or send Neda a few times that work for you.</p>
     <div class="phase-rule" aria-hidden="true"></div>
-    <p class="small-copy">In person at 53 Goldenrod, Lake Forest, CA 92630. Visits by appointment only.</p>
+    <h2 class="booking-terms-title">Booking terms</h2>
+    <ul class="booking-terms">
+      <li>Sessions are in person by appointment at 53 Goldenrod, Lake Forest, CA 92630.</li>
+      <li>Your appointment is pending until Neda confirms the time.</li>
+      <li>Ask about payment, cancellations, or rescheduling <a href="#request-by-message">in the request form</a> before committing.</li>
+    </ul>
   </div>
   <div class="inquiry-options">
+    <a class="button outline" href="#request-by-message">Request a time without the calendar</a>
     <form id="inquiry-form" class="inquiry-form">
       <label for="service">Which session interests you?</label>
       <select id="service" name="service" required aria-describedby="session-details session-help">
@@ -62,11 +68,14 @@
       <button type="submit" class="button gold">See available times</button>
       <p class="form-help" id="session-help">On the calendar, you can enter your birth details or share them with Neda later.</p>
     </form>
-    <div class="inquiry-alternative">
-      <p>Need help booking? Message Neda with the session and times that work for you. You can also ask about payment, cancellations, or rescheduling.</p>
-      <a class="text-link" href="https://api.leadconnectorhq.com/widget/form/Gx37y1GPjdojs2MTIn2O">Message Neda about a session</a>
-    </div>
   </div>
+</section>
+<section class="section request-by-message" id="request-by-message" tabindex="-1" aria-labelledby="request-by-message-heading">
+  <h2 id="request-by-message-heading">Request a time by message</h2>
+  <p>Enter the session you’d like and a few dates and times that work for you in Pacific time. You can also ask about booking terms in the same message.</p>
+  <p><a href="https://api.leadconnectorhq.com/widget/form/02282tfYVPcNQoMxDQaB">Open the request form on its own</a></p>
+  <iframe class="request-frame" title="Request a session by message" loading="lazy"
+    src="https://api.leadconnectorhq.com/widget/form/02282tfYVPcNQoMxDQaB"></iframe>
 </section>
 </main>
 <footer><a class="wordmark" href="./"><span class="brand-star" aria-hidden="true">✦</span><span>Aligned Timing<small>BY NEDA</small></span></a><span>Where Time Meets Destiny</span><span>© <span id="year"></span> Aligned Timing by Neda · <a href="privacy.html">Privacy policy</a></span><label class="motion-settings" hidden>Motion
