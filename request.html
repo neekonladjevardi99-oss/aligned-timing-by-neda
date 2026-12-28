@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="still">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://*.leadconnectorhq.com https://fonts.googleapis.com https://fonts.bunny.net; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https://*.leadconnectorhq.com https://*.msgsndr.com wss://*.leadconnectorhq.com https://challenges.cloudflare.com; frame-src https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://*.leadconnectorhq.com; upgrade-insecure-requests">
@@ -21,11 +21,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/emblem.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/Prata-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=starlight2">
+<script src="motion.js?v=1"></script>
+<link rel="stylesheet" href="styles.css?v=motion1">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="-50" y1="-50" x2="50" y2="50"><stop offset="0" stop-color="#fff1bd"/><stop offset=".45" stop-color="#ffc94d"/><stop offset="1" stop-color="#c98a1f"/></linearGradient></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
+<a class="skip motion-skip" hidden href="#motion-choice">Skip to motion settings</a>
 <header class="site-header">
   <div class="nav-wrap">
     <a class="wordmark" href="./" aria-label="Aligned Timing by Neda home"><span class="brand-star" aria-hidden="true">✦</span><span>Aligned Timing<small>BY NEDA</small></span></a>
@@ -39,8 +41,14 @@
   <form id="inquiry-form" class="inquiry-form"><label for="service">Which session interests you?</label><select id="service" name="service" required aria-describedby="session-help"><option value="">Choose a session</option><option value="https://api.leadconnectorhq.com/widget/booking/fET1A7a5rTCI5g9BPXDQ">Electional Timing Consultation — $333 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/MnKoGtqai0cbGvo7VrEi">Natal Chart &amp; Life Purpose — $222 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/Pr49kbGzCuSzmBOIjNZp">Annual Forecast &amp; Life Timing — $333 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/Ozf9goexzjSiyr5Udhs4">Quarterly Forecast — $333 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/75R6RBcpub1LjKywfoUp">Relationship Reading — $333 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/WpWrSuH1skwUqIMOVF4Z">Career &amp; Life Direction — $333 — 90 min</option><option value="https://api.leadconnectorhq.com/widget/booking/f9DvYvR76oxkBLF3T8yQ">Astrocartography — $333 — 60 min</option><option value="https://api.leadconnectorhq.com/widget/booking/PsajtOqGMurDed4beqQC">Astrology &amp; Numerology — $444 — 90 min</option><option value="https://api.leadconnectorhq.com/widget/booking/rnLOgYTrcLNPyvYkWVJw">Follow-Up Session — $88 — 30 min</option><option value="https://api.leadconnectorhq.com/widget/form/Gx37y1GPjdojs2MTIn2O">Not sure yet</option></select><button type="submit" class="button gold">Continue</button><p class="form-help" id="session-help">Opens our secure booking page in a new tab. Not sure yet? Choose that option to send Neda a message instead.</p></form>
 </section>
 </main>
-<footer><a class="wordmark" href="./"><span class="brand-star" aria-hidden="true">✦</span><span>Aligned Timing<small>BY NEDA</small></span></a><span>Where Time Meets Destiny</span><span>© <span id="year"></span> Aligned Timing by Neda · <a href="privacy.html">Privacy policy</a></span></footer>
-<script src="app.js?v=starlight2"></script>
+<footer><a class="wordmark" href="./"><span class="brand-star" aria-hidden="true">✦</span><span>Aligned Timing<small>BY NEDA</small></span></a><span>Where Time Meets Destiny</span><span>© <span id="year"></span> Aligned Timing by Neda · <a href="privacy.html">Privacy policy</a></span><label class="motion-settings" hidden>Motion
+  <select id="motion-choice">
+    <option value="auto">Use device setting</option>
+    <option value="reduce">Reduced</option>
+    <option value="play">Play in this tab</option>
+  </select>
+</label></footer>
+<script src="app.js?v=motion1"></script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b320f6599e54795ced0f43e"></script>
 </body>
 </html>

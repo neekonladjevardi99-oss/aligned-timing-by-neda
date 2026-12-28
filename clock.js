@@ -10,10 +10,7 @@
   const readout = dial.querySelector('.readout');
   const sheen = dial.querySelector('.sheen');
   const signs = [...dial.querySelectorAll('.sign')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const motion = document.querySelector('.motion-toggle');
-  const root = document.documentElement;
-  const paused = () => reduced.matches || root.classList.contains('still');
+  const paused = () => document.documentElement.classList.contains('still');
   let timer, sweep, active, localTime;
 
   dial.setAttribute('role','button');
@@ -23,11 +20,6 @@
     dial.setAttribute('aria-label', 'Celestial clock, local time ' + localTime +
       (active ? '. ' + active.dataset.sign : '. Explore zodiac signs'));
   }
-  motion.addEventListener('click', () => {
-    const stop = root.classList.toggle('still');
-    try { sessionStorage.setItem('pauseMotion', stop ? 'yes' : 'no'); } catch {}
-    sync();
-  });
 
   function tick() {
     const now = new Date();
@@ -59,12 +51,15 @@
     sweep = null;
     reset();
     if (document.hidden) return;
-    motion.hidden = reduced.matches;
-    motion.querySelector('.motion-label').textContent = paused() ? 'Play motion' : 'Pause motion';
     if (!paused() && second.animate) {
-      sweep = second.animate([{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}],
-        {duration:60000, iterations:Infinity});
-      sweep.currentTime = Date.now() % 60000;
+      try {
+        sweep = second.animate([{transform:'rotate(0deg)'}, {transform:'rotate(360deg)'}],
+          {duration:60000, iterations:Infinity});
+        sweep.currentTime = Date.now() % 60000;
+      } catch {
+        if (sweep) sweep.cancel();
+        sweep = null; // Use the direct SVG tick on browsers without an SVG animation timeline.
+      }
     }
     tick();
     face.setAttribute('visibility', 'visible');
@@ -127,6 +122,6 @@
   document.addEventListener('pointerdown', e => { if (!dial.contains(e.target)) reset(); });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pageshow', sync);
-  reduced.addEventListener('change', sync);
+  document.addEventListener('motionchange', sync);
   sync();
 })();

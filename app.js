@@ -12,15 +12,18 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => {
   if (!nav.contains(e.target) && e.target !== toggle) closeMenu();
 });
-matchMedia('(max-width:820px)').addEventListener('change', closeMenu);
+const mobileMenu = window.matchMedia && window.matchMedia('(max-width:820px)');
+if (mobileMenu && mobileMenu.addEventListener) mobileMenu.addEventListener('change', closeMenu);
+else if (mobileMenu && mobileMenu.addListener) mobileMenu.addListener(closeMenu);
 document.querySelector('#year').textContent=new Date().getFullYear();
 const form=document.querySelector('#inquiry-form'),service=document.querySelector('#service');
 if(form)form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())window.open(service.value,'_blank','noopener,noreferrer');});
-try {
-  if (sessionStorage.getItem('pauseMotion') === 'yes') document.documentElement.classList.add('still');
-} catch {}
-if('IntersectionObserver' in window && !document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+if ('IntersectionObserver' in window && !document.documentElement.classList.contains('still')) {
   const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');seen.unobserve(x.target);}}),{threshold:0});
+  document.addEventListener('motionchange', () => {
+    seen.disconnect();
+    document.querySelectorAll('.wait').forEach(el => el.classList.remove('wait'));
+  }, {once:true});
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('wait');seen.observe(el);}});
 }
 // The chat widget starts with its consent box ticked and shows a stock photo: untick the box and show the emblem.
@@ -38,6 +41,13 @@ function styleChat(root){
     @media(max-width:1020px) {
       .lc_text-widget--bubble[aria-label*="open" i] {top:12px!important;right:12px!important}
     }`;
-  root.append(style);
+  const quiet = document.createElement('style');
+  const syncMotion = () => {
+    quiet.textContent = document.documentElement.classList.contains('still')
+      ? '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}' : '';
+  };
+  syncMotion();
+  document.addEventListener('motionchange', syncMotion);
+  root.append(style, quiet);
 }
 let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;styleChat(root);emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
