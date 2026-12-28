@@ -87,23 +87,22 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
 .hero-copy .hero-actions{animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .dial{position:relative;aspect-ratio:1;width:100%;max-width:610px;margin:auto;isolation:isolate}
-.dial:before,.dial:after{content:"";position:absolute;inset:6%;border-radius:50%;pointer-events:none;z-index:-1}
-.dial:before{background:radial-gradient(circle at 46% 43%,#57379350,#180d44ab 75%);box-shadow:0 0 7px #ffd694d9,0 0 32px #ffa15285,0 0 85px #e747fcab,0 0 140px #7754ff85}
-.dial:after{inset:2%;border:1px solid #ffdfae66;background:radial-gradient(circle at 50% 3px,#fff 0 2px,#ffd384 3px,transparent 10px),radial-gradient(circle at 50% calc(100% - 3px),#fff 0 2px,#ffeac1 3px,transparent 9px);animation:turn 46s linear infinite}
-.dial .dial-star{filter:drop-shadow(0 0 9px #ff9c3b)}
-.dial svg:first-child{filter:brightness(1.13)}
-.dial svg:last-child{transition:transform 1.1s var(--ease)}
-@media(hover:hover){.dial:hover svg:last-child{transform:scale(1.035)}}
-.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dial-ticks,.dial-orbs{will-change:transform;animation:turn 160s linear infinite}
-.dial-orbs{animation:turn 115s 3.6s linear infinite reverse}
-.orb{transform:rotate(var(--a));animation:align 3.4s .1s cubic-bezier(.16,.8,.22,1) backwards}
-.dial-star{animation:align-star 3.4s .1s cubic-bezier(.16,.8,.22,1) backwards}
+.dial:before{content:"";position:absolute;inset:5%;border-radius:50%;z-index:-1;box-shadow:0 0 8px #ffcb89,0 0 32px #ffa15285,0 0 85px #e747fcab,0 0 140px #7754ff85}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;user-select:none}
+.numerals,.readout{font-family:var(--serif)}
+.sign path{fill:none;stroke:#ffdf99;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.sign use{fill:#b370ff;opacity:0;transition:opacity .3s}
+.sign.lit use{opacity:.58}
+.sign.lit path{stroke:#fffdea;filter:drop-shadow(0 0 5px #ffcc6e)}
+.sheen{opacity:0;transition:opacity .25s}
+.sheen.lit{opacity:1}
+.hands{filter:drop-shadow(0 2px 2px #0b031e) drop-shadow(0 0 1px #08031a)}
+.second-hand,.planets{transform-origin:50% 50%;transform-box:view-box}
+.planets{animation:turn 185s linear infinite}
+.compass-rose{opacity:.82}
 .dial-glow{animation:pulse 4.5s ease-in-out infinite alternate}
 @keyframes turn{to{transform:rotate(360deg)}}
-@keyframes align{from{transform:rotate(calc(var(--a) + var(--from)))}}
-@keyframes align-star{from{transform:rotate(-225deg)}}
-@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
 
 /* Sections */
 .section{max-width:1200px;margin:auto;padding:88px 36px}
@@ -206,7 +205,7 @@ chat-widget{--chat-widget-primary-color:#6535a9!important;--chat-widget-active-c
 nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;background:#140d30;border-bottom:1px solid var(--line);font-size:1.05rem}nav.open{display:flex}nav a{padding:13px 0!important}nav>a:not(.nav-cta):after{width:28px}.nav-cta{margin-top:10px;text-align:center}
 .hero{background:linear-gradient(transparent 28%,#100926cc 53%,var(--ink) 98%),url(assets/stars.svg) 80% 0/auto 440px no-repeat,url(assets/aurora.svg) 82% 0/auto 460px no-repeat,radial-gradient(circle at 50% 155px,#7039a1,#230f57 210px,#130e32 410px)}
 .hero-inner{grid-template-columns:1fr;padding:18px 20px 36px;gap:16px}
-.dial{order:-1;max-width:min(73vw,33svh,340px)}
+.dial{order:-1;max-width:min(80vw,37svh,355px)}
 .hero-copy{text-align:center}
 .hero h1{font-size:clamp(2.5rem,12.1vw,4.25rem)}
 .hero-by{justify-content:center;gap:14px;font-size:.74rem;margin:10px 0 0}
