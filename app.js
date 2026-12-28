@@ -13,4 +13,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 }
 // The chat widget starts with its consent box ticked and shows a stock photo: untick the box and show the emblem.
 function emblem(root){root.querySelectorAll('img[src*="defaultAvatar"]').forEach(i=>{i.src=new URL('assets/emblem.webp',document.querySelector('link[rel=stylesheet]').href).href;});}
-let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
+// Keep the launcher accessible without a greeting floating over the booking buttons.
+function styleChat(root){
+  const style=document.createElement('style');
+  style.textContent='.lc_text-widget--prompt:has(.lc_text-widget_prompt--msg-bubble){display:none!important}';
+  root.append(style);
+}
+let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;styleChat(root);emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
