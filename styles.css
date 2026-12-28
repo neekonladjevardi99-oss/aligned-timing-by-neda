@@ -97,7 +97,7 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
 .sheen{opacity:0;transition:opacity .25s}
 .sheen.lit{opacity:1}
 .hands{filter:drop-shadow(0 2px 2px #0b031e) drop-shadow(0 0 1px #08031a)}
-.second-hand,.planets{transform-origin:50% 50%;transform-box:view-box}
+.second-hand,.planets{transform-origin:0 0}
 .planets{animation:turn 185s linear infinite}
 .compass-rose{opacity:.82}
 .dial-glow{animation:pulse 4.5s ease-in-out infinite alternate}
