@@ -30,11 +30,13 @@ function styleChat(root){
   const style=document.createElement('style');
   style.textContent=`
     .lc_text-widget--prompt:has(.lc_text-widget_prompt--msg-bubble){display:none!important}
-    @media(max-width:820px) {
-      .lc_text-widget--bubble[aria-label*="open" i] {
-        top:12px!important;right:12px!important;bottom:auto!important;
-        width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
-      }
+    .lc_text-widget--bubble[aria-label*="open" i] {
+      top:17px!important;right:max(28px,calc((100% - 1300px)/2 + 32px))!important;
+      bottom:auto!important;transition:none!important;
+      width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    }
+    @media(max-width:1020px) {
+      .lc_text-widget--bubble[aria-label*="open" i] {top:12px!important;right:12px!important}
     }`;
   root.append(style);
 }
