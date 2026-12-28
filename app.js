@@ -6,4 +6,4 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
 document.querySelector('#year').textContent=new Date().getFullYear();
 const form=document.querySelector('#inquiry-form'),service=document.querySelector('#service');
-form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())window.open(service.value,'_blank','noopener');});
+if(form)form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())window.open(service.value,'_blank','noopener,noreferrer');});
