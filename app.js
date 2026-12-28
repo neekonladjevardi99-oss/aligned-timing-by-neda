@@ -64,10 +64,11 @@ function styleChat(root){
     @media(max-width:1020px) {
       .lc_text-widget--bubble[aria-label*="open" i] {top:12px!important;right:12px!important}
     }`;
+  // Shorten animations instead of removing them: the chat form starts at size 0 and only its opening animation makes it visible.
   const quiet = document.createElement('style');
   const syncMotion = () => {
     quiet.textContent = document.documentElement.classList.contains('still')
-      ? '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}' : '';
+      ? '*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}' : '';
   };
   syncMotion();
   document.addEventListener('motionchange', syncMotion);
