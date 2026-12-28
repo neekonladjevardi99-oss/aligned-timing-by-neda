@@ -11,6 +11,6 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
   const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');seen.unobserve(x.target);}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('wait');seen.observe(el);}});
 }
-// The chat widget shows a stock photo by default: show the emblem instead.
+// The chat widget starts with its consent box ticked and shows a stock photo: untick the box and show the emblem.
 function emblem(root){root.querySelectorAll('img[src*="defaultAvatar"]').forEach(i=>{i.src=new URL('assets/emblem.webp',document.querySelector('link[rel=stylesheet]').href).href;});}
-let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
+let tries=0;const wait=setInterval(()=>{const root=document.querySelector('chat-widget')?.shadowRoot;if(root){clearInterval(wait);root.host.defaultConsentCheck=false;emblem(root);new MutationObserver(()=>emblem(root)).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});}else if(++tries>60)clearInterval(wait);},250);
