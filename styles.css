@@ -168,13 +168,12 @@ a.pillar .pillar-detail:after{vertical-align:middle;margin-left:8px}
 .red{color:#ff8a86}.amber{color:#ffbf5e}.green{color:#7fe08a}.violet{color:#c9a6ff}.blue{color:#7cd0ff}.indigo{color:#a79dff}
 
 /* About, questions, request */
-.about{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.about{display:grid;grid-template-columns:.85fr 1fr;gap:64px;align-items:start}
 .about h1{font-size:clamp(2.4rem,3.9vw,3.4rem);margin-bottom:18px}
-.about-visual{border:1px solid #ffce92a6;border-radius:20px;overflow:hidden;box-shadow:0 0 70px #ffc94d24}
+.about-visual{width:min(100%,470px);justify-self:center;border:1px solid #ffce92a6;border-radius:20px;overflow:hidden;outline:1px solid #fbd49459;outline-offset:9px;box-shadow:0 0 82px #913ff368,0 15px 42px #0b051794}
 .about-visual img{width:100%;height:auto}
 .opening{font:italic 1.52rem/1.35 Georgia,serif;color:var(--gold-light)}
 .about-copy .button{margin-top:28px}
-.about-visual{outline:1px solid #fbd49459;outline-offset:9px;box-shadow:0 0 82px #913ff368,0 15px 42px #0b051794}
 .about-note{font:italic 1.32rem/1.48 Georgia,serif}
 .about-copy p+p{margin-top:16px}
 .about-note{border-left:2px solid var(--gold);padding-left:20px;color:var(--gold-light)}
@@ -298,8 +297,9 @@ nav{max-height:calc(100dvh - 68px);overflow:auto}
 .faq-list details{padding-inline:4px}
 .faq-list p{padding-right:12px}
 .inquiry h1:before{display:none}
-.about-visual{order:2;width:94%;margin:auto}
-.about-visual img{aspect-ratio:1536/900}
+.about-visual{width:min(54vw,240px)}
+.about h1{text-align:center}
+.about h1:after{margin-inline:auto}
 .about h1,.inquiry h1{font-size:clamp(1.95rem,8.7vw,3rem)}
 .featured h2{font-size:clamp(1.5rem,6.4vw,2rem)}
 .pillar :is(h2,h3){font-size:1.5rem}
