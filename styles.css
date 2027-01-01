@@ -77,17 +77,19 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
   text-align:center;line-height:1.4;color:var(--gold-light);border-bottom:1px solid #ffd48a50;
   background:linear-gradient(105deg,#1b0e35,#47205f 46%,#351c59 68%,#160f34)
 }
-.welcome-offer strong{color:var(--gold);font-weight:750}
-.welcome-offer>span:first-child{font:1.16rem/1.4 var(--serif)}
-.welcome-offer>span:nth-child(2){color:var(--gold);font-size:.9rem}
-.welcome-offer>span:last-child{font-size:.95rem;font-weight:600;color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rose)}
-.welcome-offer:hover>span:last-child{color:var(--gold)}
+.offer-eyebrow{display:block;font:700 .72rem/1.4 var(--sans);letter-spacing:.12em}
+.welcome-offer .offer-eyebrow{color:var(--gold-light)}
+.welcome-title{font:1.16rem/1.4 var(--serif)}
+.welcome-title strong{color:var(--gold);font-weight:750}
+.welcome-action{font-size:.95rem;font-weight:600;color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rose)}
+.welcome-offer:hover .welcome-action{color:var(--gold)}
 .welcome-offer:focus-visible{outline-offset:-4px}
+@media(max-width:900px){.welcome-offer{flex-wrap:wrap;gap:6px 18px}}
 @media(max-width:600px){
   .welcome-offer{flex-direction:column;gap:4px;padding:10px 12px 13px}
-  .welcome-offer>span:nth-child(2){display:none}
-  .welcome-offer>span:first-child{font-size:1.05rem}
-  .welcome-offer>span:last-child{font-size:.875rem}
+  .welcome-title{font-size:1.05rem}
+  .welcome-action{font-size:.875rem}
+  .offer-eyebrow{font-size:.66rem}
 }
 .first-session-offer{
   display:block;position:relative;margin:28px auto 0;padding:22px 34px;
@@ -98,6 +100,7 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
 .first-session-offer::before{
   content:"";position:absolute;inset:6px;border:1px solid #75403970;border-radius:13px;pointer-events:none
 }
+.first-session-offer .offer-eyebrow{margin-bottom:9px;color:inherit}
 .offer-title{display:block;font:clamp(1.3rem,3.4vw,1.7rem)/1.24 var(--serif);letter-spacing:-.025em}
 .offer-title strong{font:inherit;font-size:1.42em;white-space:nowrap}
 .offer-action{
@@ -106,7 +109,7 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
 }
 .first-session-offer:is(:hover,:focus-visible) .offer-action{text-decoration-thickness:2px}
 @media(max-width:580px){
-  .first-session-offer{margin-top:22px;padding:18px 12px 22px}
+  .first-session-offer{margin-top:22px;padding:20px 12px 22px}
   .offer-title strong{display:block;font-size:clamp(2.1rem,10vw,2.6rem)}
   .offer-action{font-size:.9375rem;margin-top:12px}
 }
