@@ -482,3 +482,15 @@ footer{flex-direction:column;align-items:flex-start;padding:26px 20px 96px;gap:1
   .site-header .wordmark{font-size:1.5rem}
   .site-header nav{gap:22px}
 }
+
+/* Professional disclaimer — compact, readable footer copy. */
+.professional-disclaimer{
+  flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box;
+  border-top:1px solid var(--line);padding-top:16px;
+  font:400 .75rem/1.65 var(--sans);color:#cdc4df;
+  text-align:left;overflow-wrap:break-word
+}
+.professional-disclaimer h2{font:650 .8rem/1.5 var(--sans);color:var(--text);margin:0 0 6px;letter-spacing:0}
+.professional-disclaimer p+p{margin-top:5px}
+@media(max-width:820px){.professional-disclaimer{flex:none}}
+@media(forced-colors:active){.professional-disclaimer,.professional-disclaimer h2{color:CanvasText}}
