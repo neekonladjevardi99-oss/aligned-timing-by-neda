@@ -89,6 +89,28 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
   .welcome-offer>span:first-child{font-size:1.05rem}
   .welcome-offer>span:last-child{font-size:.875rem}
 }
+.first-session-offer{
+  display:block;position:relative;margin:28px auto 0;padding:22px 34px;
+  width:min(100%,580px);border-radius:18px;color:#30163e;
+  background:linear-gradient(112deg,#ffcf83,#fff0c9 38%,#ffdec1 68%,#ffafbc);
+  box-shadow:0 6px 36px #ffae7d30;line-height:1.3
+}
+.first-session-offer::before{
+  content:"";position:absolute;inset:6px;border:1px solid #75403970;border-radius:13px;pointer-events:none
+}
+.offer-title{display:block;font:clamp(1.3rem,3.4vw,1.7rem)/1.24 var(--serif);letter-spacing:-.025em}
+.offer-title strong{font:inherit;font-size:1.42em;white-space:nowrap}
+.offer-action{
+  display:inline-block;margin-top:9px;font-size:1rem;font-weight:700;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px
+}
+.first-session-offer:is(:hover,:focus-visible) .offer-action{text-decoration-thickness:2px}
+@media(max-width:580px){
+  .first-session-offer{margin-top:22px;padding:18px 12px 22px}
+  .offer-title strong{display:block;font-size:clamp(2.1rem,10vw,2.6rem)}
+  .offer-action{font-size:.9375rem;margin-top:12px}
+}
+@media(forced-colors:active){.first-session-offer{border:1px solid LinkText}}
 .hero{position:relative;overflow:hidden;background:
   linear-gradient(transparent 76%,var(--ink)),
     var(--stars) center/cover,url(assets/aurora.svg) center/cover,
