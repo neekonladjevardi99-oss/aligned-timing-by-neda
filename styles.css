@@ -72,6 +72,23 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)!important}
 .button:active,.nav-cta:active{transform:scale(.98)}
 
 /* Home */
+.welcome-offer{
+  display:flex;justify-content:center;align-items:center;gap:18px;padding:13px 16px;
+  text-align:center;line-height:1.4;color:var(--gold-light);border-bottom:1px solid #ffd48a50;
+  background:linear-gradient(105deg,#1b0e35,#47205f 46%,#351c59 68%,#160f34)
+}
+.welcome-offer strong{color:var(--gold);font-weight:750}
+.welcome-offer>span:first-child{font:1.16rem/1.4 var(--serif)}
+.welcome-offer>span:nth-child(2){color:var(--gold);font-size:.9rem}
+.welcome-offer>span:last-child{font-size:.95rem;font-weight:600;color:var(--white);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rose)}
+.welcome-offer:hover>span:last-child{color:var(--gold)}
+.welcome-offer:focus-visible{outline-offset:-4px}
+@media(max-width:600px){
+  .welcome-offer{flex-direction:column;gap:4px;padding:10px 12px 13px}
+  .welcome-offer>span:nth-child(2){display:none}
+  .welcome-offer>span:first-child{font-size:1.05rem}
+  .welcome-offer>span:last-child{font-size:.875rem}
+}
 .hero{position:relative;overflow:hidden;background:
   linear-gradient(transparent 76%,var(--ink)),
     var(--stars) center/cover,url(assets/aurora.svg) center/cover,
@@ -143,6 +160,7 @@ a.pillar .pillar-detail:after{vertical-align:middle;margin-left:8px}
 
 /* Sessions: a price list */
 .featured{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding:36px;border-radius:20px}
+.session-list .featured{margin-block:26px}
 .feature-mark .icon{width:92px;height:92px;display:block}
 .featured h2{font-size:2rem;margin-bottom:8px}
 .featured p{max-width:36em}
@@ -155,8 +173,8 @@ a.pillar .pillar-detail:after{vertical-align:middle;margin-left:8px}
 .row:is(:hover,:focus-visible){background:linear-gradient(90deg,transparent,#9968ff24 20%,#bd68ff24 80%,transparent)}
 .glyph{width:100%;overflow:visible;filter:drop-shadow(0 0 9px currentColor);transition:transform .6s var(--ease)}
 .row .glyph{background:radial-gradient(closest-side,color-mix(in srgb,currentColor 18%,transparent),transparent)}
-.session-list li:nth-child(6) .glyph{color:#89e7df}
-.session-list li:nth-child(7) .glyph{color:#ffaed9}
+.session-list li:nth-child(9) .glyph{color:#89e7df}
+.session-list li:nth-child(10) .glyph{color:#ffaed9}
 .row:is(:hover,:focus-visible) .glyph{transform:scale(1.12) rotate(-8deg)}
 .row-text h2{display:block;letter-spacing:-.02em;margin-bottom:5px;font:400 1.32rem/1.35 var(--serif);color:var(--white)}
 .row-text>span{display:block;text-wrap:pretty;max-width:38em}
